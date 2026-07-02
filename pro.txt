@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Do You Love Me? ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    background:linear-gradient(135deg,#ff4d6d,#ff758c,#ffb6c1);
+}
+
+body::before{
+    content:"";
+    position:absolute;
+    width:200%;
+    height:200%;
+    background-image:
+    radial-gradient(white 2px,transparent 2px);
+    background-size:40px 40px;
+    opacity:.2;
+    animation:bg 20s linear infinite;
+}
+
+@keyframes bg{
+100%{
+transform:translate(-200px,-200px);
+}
+}
+
+.box{
+    position:relative;
+    z-index:2;
+    width:90%;
+    max-width:380px;
+    background:white;
+    color:#ff3366;
+    border-radius:20px;
+    padding:30px;
+    text-align:center;
+    box-shadow:0 0 30px rgba(0,0,0,.25);
+}
+
+.heart{
+    font-size:70px;
+    animation:heart 1s infinite;
+}
+
+@keyframes heart{
+
+50%{
+transform:scale(1.2);
+}
+
+}
+
+h1{
+    margin:15px 0;
+}
+
+button{
+
+padding:14px 35px;
+font-size:20px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+margin:10px;
+transition:.3s;
+
+}
+
+#yes{
+
+background:#ff3366;
+color:white;
+
+}
+
+#yes:hover{
+
+transform:scale(1.08);
+
+}
+
+#no{
+
+background:#555;
+color:white;
+position:relative;
+
+}
+
+#result{
+
+margin-top:25px;
+font-size:28px;
+font-weight:bold;
+
+}
+
+.kiss{
+
+font-size:70px;
+animation:kiss .8s infinite;
+
+}
+
+@keyframes kiss{
+
+50%{
+transform:scale(1.25) rotate(-10deg);
+}
+
+}
+</style>
+
+</head>
+<body>
+
+<div class="box">
+
+<div class="heart">❤️</div>
+
+<h1>Do You Love Me? 🥺❤️</h1>
+
+<button id="yes">YES ❤️</button>
+
+<button id="no">NO 💔</button>
+
+<div id="result"></div>
+
+</div>
+
+<script>
+
+const yes=document.getElementById("yes");
+const no=document.getElementById("no");
+const result=document.getElementById("result");
+
+yes.onclick=function(){
+
+result.innerHTML=`
+
+<div class="kiss">😘</div>
+
+<h2>I Love You Too ❤️</h2>
+
+<p>💋 Muahhhhh 💋</p>
+
+`;
+
+confetti();
+
+};
+
+function moveButton(){
+
+let x=Math.random()*(window.innerWidth-120);
+
+let y=Math.random()*(window.innerHeight-60);
+
+no.style.position="fixed";
+
+no.style.left=x+"px";
+
+no.style.top=y+"px";
+
+}
+
+no.addEventListener("mouseover",moveButton);
+
+no.addEventListener("click",moveButton);
+
+function confetti(){
+
+for(let i=0;i<80;i++){
+
+let heart=document.createElement("div");
+
+heart.innerHTML="❤️";
+
+heart.style.position="fixed";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.top="-20px";
+
+heart.style.fontSize=(Math.random()*20+15)+"px";
+
+heart.style.zIndex="9999";
+
+document.body.appendChild(heart);
+
+let y=-20;
+
+let speed=Math.random()*4+2;
+
+let timer=setInterval(()=>{
+
+y+=speed;
+
+heart.style.top=y+"px";
+
+if(y>window.innerHeight){
+
+clearInterval(timer);
+
+heart.remove();
+
+}
+
+},20);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
